@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail du voyage - EcoRide</title>
+    <style>
+        :root {
+            --primary-color: #059669;
+            --text-color: #1f2937;
+            --bg-color: #f3f4f6;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); text-decoration: none; }
+
+        .main-content {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        h1 { margin-top: 0; color: var(--primary-color); }
+        h2 { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-top: 2rem; }
+
+        .trip-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ecfdf5;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .price-tag { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
+
+        /* US 5 : Détails Véhicule et Conducteur */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .driver-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background-color: #d1d5db;
+            border-radius: 50%;
+        }
+
+        .preferences ul {
+            list-style: none;
+            padding: 0;
+        }
+        .preferences li {
+            display: inline-block;
+            background: #f3f4f6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .review {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 0;
+        }
+        .review:last-child { border-bottom: none; }
+        .stars { color: #fbbf24; }
+
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo"><span>🌿</span> EcoRide</a>
+    </header>
+
+    <main class="main-content">
+        <div class="card">
+            <div class="trip-summary">
+                <div>
+                    <h2>Paris ➔ Lyon</h2>
+                    <p><strong>Départ :</strong> Vendredi 12 Octobre à 08:00</p>
+                    <p><strong>Durée :</strong> 4h30</p>
+                </div>
+                <div class="price-tag">25,00 €</div>
+            </div>
+
+            <div class="info-grid">
+                <div>
+                    <h3>Conducteur</h3>
+                    <div class="driver-profile">
+                        <div class="avatar"></div> <!-- Placeholder image -->
+                        <div>
+                            <strong>Sophie D.</strong><br>
+                            <span class="stars">★★★★★</span> (4.8/5)
+                        </div>
+                    </div>
+                    
+                    <h3>Véhicule</h3>
+                    <p><strong>Marque :</strong> Tesla</p>
+                    <p><strong>Modèle :</strong> Model 3</p>
+                    <p><strong>Énergie :</strong> Électrique ⚡</p>
+                </div>
+
+                <div class="preferences">
+                    <h3>Préférences</h3>
+                    <ul>
+                        <li>🎵 Musique : Oui</li>
+                        <li>🐶 Animaux : Non</li>
+                        <li>🚬 Fumeur : Non</li>
+                        <li>💬 Discussion : BlaBla</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Avis sur le conducteur</h2>
+            <div class="review">
+                <strong>Marc P.</strong> <span class="stars">★★★★★</span>
+                <p>Super trajet, Sophie est très sympa et la voiture est très confortable !</p>
+            </div>
+            <div class="review">
+                <strong>Julie T.</strong> <span class="stars">★★★★☆</span>
+                <p>Conduite agréable, arrivée à l'heure.</p>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <button id="participateBtn" style="background: var(--primary-color); color: white; border: none; padding: 1rem 2rem; border-radius: 0.5rem; font-size: 1.1rem; cursor: pointer;">Réserver ce trajet (2 crédits)</button>
+                <p id="msg" style="color: #dc2626; margin-top: 1rem;"></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // US 6 : Participer à un covoiturage
+        document.getElementById('participateBtn').addEventListener('click', () => {
+            const msg = document.getElementById('msg');
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const tripCost = 2; // Coût fictif en crédits
+            const seatsAvailable = 3; // Fictif
+
+            // 1. Vérifier si connecté
+            if (!user) {
+                if(confirm("Vous devez être connecté pour réserver. Voulez-vous vous connecter ou créer un compte ?")) {
+                    window.location.href = 'login.html';
+                }
+                return;
+            }
+
+            // 2. Vérifier les places (Simulation)
+            if (seatsAvailable <= 0) {
+                msg.textContent = "Désolé, ce trajet est complet.";
+                return;
+            }
+
+            // 3. Vérifier les crédits
+            if (user.credits < tripCost) {
+                msg.textContent = `Crédits insuffisants. Il vous faut ${tripCost} crédits (Solde: ${user.credits}).`;
+                return;
+            }
+
+            // 4. Double confirmation
+            if (confirm(`Confirmez-vous la réservation pour ${tripCost} crédits ?\nIl vous restera ${user.credits - tripCost} crédits.`)) {
+                user.credits -= tripCost;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                alert("Réservation confirmée ! Bon voyage 🌿");
+                window.location.href = 'profil.html';
+            }
+        });
+    </script>
+</body>
+</html>

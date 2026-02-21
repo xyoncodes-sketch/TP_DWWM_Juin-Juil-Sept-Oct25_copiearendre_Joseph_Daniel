@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRide - Covoiturage Écologique</title>
+    <style>
+        /* Charte graphique Écologique */
+        :root {
+            --primary-color: #059669; /* Vert Émeraude */
+            --primary-dark: #047857;
+            --secondary-color: #10b981;
+            --text-color: #1f2937;
+            --bg-color: #f3f4f6;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* En-tête */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-connexion {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .btn-connexion:hover { background-color: var(--primary-dark); }
+
+        /* Section Héro + Recherche */
+        .hero {
+            background: linear-gradient(rgba(5, 150, 105, 0.9), rgba(4, 120, 87, 0.9)), url('https://via.placeholder.com/1920x600?text=Route+Nature') center/cover;
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .search-bar {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            max-width: 900px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+        }
+
+        .search-btn {
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 0.375rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Présentation */
+        .presentation {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pied de page */
+        footer {
+            background-color: #1f2937;
+            color: #9ca3af;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer a { color: var(--secondary-color); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <span>🌿</span> EcoRide
+        </a>
+        <a href="login.html" class="btn-connexion">Espace Conducteur</a>
+    </header>
+
+    <section class="hero">
+        <h1>Voyagez vert, voyagez malin</h1>
+        <p>La première plateforme de covoiturage 100% dédiée à la réduction de l'empreinte carbone.</p>
+        
+        <!-- Barre de recherche d'itinéraire -->
+        <form class="search-bar" action="covoiturages.html" method="GET">
+            <input type="text" class="search-input" placeholder="Départ (ex: Paris)" required>
+            <input type="text" class="search-input" placeholder="Arrivée (ex: Lyon)" required>
+            <input type="date" class="search-input" required>
+            <button type="submit" class="search-btn">Rechercher</button>
+        </form>
+    </section>
+
+    <section class="presentation">
+        <h2 style="color: var(--primary-color);">Pourquoi choisir EcoRide ?</h2>
+        <p>Nous connectons les conducteurs responsables avec des passagers soucieux de l'environnement.</p>
+
+        <div class="grid-features">
+            <div class="feature-card">
+                <!-- Placeholder image nature/écologie -->
+                <img src="https://via.placeholder.com/400x250?text=Ecologie" alt="Feuille verte">
+                <h3>Impact Écologique</h3>
+                <p>Chaque trajet partagé réduit les émissions de CO2. Visualisez votre impact en temps réel.</p>
+            </div>
+            <div class="feature-card">
+                <!-- Placeholder image économie -->
+                <img src="https://via.placeholder.com/400x250?text=Economie" alt="Pièces de monnaie">
+                <h3>Économies Réelles</h3>
+                <p>Partagez les frais d'essence et de péage sans commission cachée.</p>
+            </div>
+            <div class="feature-card">
+                <!-- Placeholder image voiture -->
+                <img src="https://via.placeholder.com/400x250?text=Convivialite" alt="Personnes en voiture">
+                <h3>Communauté Verte</h3>
+                <p>Rejoignez une communauté de conducteurs vérifiés utilisant des véhicules entretenus.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <strong>Contactez-nous :</strong><br>
+            <a href="mailto:contact@ecoride.fr">contact@ecoride.fr</a>
+        </div>
+        <div>
+            <a href="#">Mentions Légales</a> | <a href="#">Politique de Confidentialité</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.875rem;">&copy; 2024 EcoRide. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
